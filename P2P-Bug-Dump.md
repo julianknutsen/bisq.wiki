@@ -16,7 +16,7 @@ Bugs:
 Maintainability Concerns:
 
 - **[#3587](https://github.com/bisq-network/bisq/pull/3587)** | [Impossible to test code branch without refactoring](https://github.com/bisq-network/bisq/blob/c81f8a6da351b4e5d10c67e9b43b9761a086b860/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageProtectedStorageEntryTest.java#L279-L289)
-- **[#3583](https://github.com/bisq-network/bisq/pull/3583)** | [Testing P2PDataStore is very complicated](#unit-testing-pse)
+- **[#3583](https://github.com/bisq-network/bisq/pull/3583)** | [Testing P2PDataStore is very complicated](#unit-testing-is-hard)
 - [P2PService API exposes too much beavior](#p2pservice-api)
 - [RequestData APIs](#request-data)
 - [AddOncePayload](#add-once-payload)
@@ -195,7 +195,7 @@ Collection<ProtectedStorageEntry> P2PDataStore::addHashmapChangedListener();
 
 This removes the access to internal data and gives all client code what they want, a safe way to subscribe to all future events and get all current data for their internal mirrored map.
 
-### Unit testing PSE
+### Unit testing is hard
 The P2PDataStore relied on internal static methods to check the state of ProtectedStorageEntrys and make policy decisions. So, in order to test the behavior you had to instantiate an entire P2PDataStore, understand how it verified Signature or PubKey mismatches, construct an Entry, then pass the Entry through the public interfaces and verify the state changes. This required the test code to know too much about the internal behavior in order to make sure all the branches were covered.
 
 Instead, the ProtectedStorageEntry objects should be unit tested for behavior such as "is this item valid for an add operation?" and the P2PDataStore should be unit tested for behavior such as "if an item is valid for add() what state to we update?"
