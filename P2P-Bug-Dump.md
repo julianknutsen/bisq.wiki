@@ -3,10 +3,10 @@ As an intro development project in Bisq, I've reviewed the P2PDataStore code, ad
 Any available **pull requests** for outstanding issue is listed first and any merged fix is marked with a ~~strikethrough~~.
 
 Bugs:
-- **#3556** | [Misuse of remove() instead of removeMailboxData in P2PService](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L1165-L1189)
-- **#3558** | [Remove messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L821-L833)
-- **#3558** | [Add messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L774-L789)
-- **#3558** | [addProtectedStorageEntry() returns true when no state is changed](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L739-L746)
+- **https://github.com/bisq-network/bisq/pull/3556** | [Misuse of remove() instead of removeMailboxData in P2PService](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L1165-L1189)
+- **https://github.com/bisq-network/bisq/pull/3558** | [Remove messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L821-L833)
+- **https://github.com/bisq-network/bisq/pull/3558** | [Add messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L774-L789)
+- **https://github.com/bisq-network/bisq/pull/3558** | [addProtectedStorageEntry() returns true when no state is changed](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L739-L746)
 - [Out of order remove messages don't prevent future adds with lower sequence numbers](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L927-L941)
 - [Invalid ProtectedStorageEntry (bad receiversPubKey) isn't validated](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L1150-L1162)
 - [ProtectedStorageEntrys are not updated on disk (ProtectedDataStore) when the Entry metadata (e.g. createdTimestamp, sequence numbers) changes](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L296-L306)
@@ -15,7 +15,7 @@ Bugs:
 
 Maintainability Concerns:
 
-- **#3587** | [Impossible to test code branch without refactoring](https://github.com/bisq-network/bisq/blob/c81f8a6da351b4e5d10c67e9b43b9761a086b860/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageProtectedStorageEntryTest.java#L279-L289)
+- **https://github.com/bisq-network/bisq/pull/3587** | [Impossible to test code branch without refactoring](https://github.com/bisq-network/bisq/blob/c81f8a6da351b4e5d10c67e9b43b9761a086b860/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageProtectedStorageEntryTest.java#L279-L289)
 - [P2PService API exposes too much beavior](#p2pservice-api)
 - [RequestData APIs](#request-data)
 - [AddOncePayload](#add-once-payload)
