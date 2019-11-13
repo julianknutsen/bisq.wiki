@@ -3,10 +3,10 @@ As an intro development project in Bisq, I've reviewed the P2PDataStore code, ad
 Any available **pull requests** for outstanding issue is listed first and any merged fix is marked with a ~~strikethrough~~.
 
 Bugs:
-- **https://github.com/bisq-network/bisq/pull/3556** | [Misuse of remove() instead of removeMailboxData in P2PService](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L1165-L1189)
-- **https://github.com/bisq-network/bisq/pull/3558** | [Remove messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L821-L833)
-- **https://github.com/bisq-network/bisq/pull/3558** | [Add messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L774-L789)
-- **https://github.com/bisq-network/bisq/pull/3558** | [addProtectedStorageEntry() returns true when no state is changed](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L739-L746)
+- **[#3556](https://github.com/bisq-network/bisq/pull/3556)** | [Misuse of remove() instead of removeMailboxData in P2PService](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L1165-L1189)
+- **[#3558](https://github.com/bisq-network/bisq/pull/3558)** | [Remove messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L821-L833)
+- **[#3558](https://github.com/bisq-network/bisq/pull/3558)** | [Add messages with non-increasing sequence numbers are accepted](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L774-L789)
+- **[#3558](https://github.com/bisq-network/bisq/pull/3558)** | [addProtectedStorageEntry() returns true when no state is changed](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L739-L746)
 - [Out of order remove messages don't prevent future adds with lower sequence numbers](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L927-L941)
 - [Invalid ProtectedStorageEntry (bad receiversPubKey) isn't validated](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L1150-L1162)
 - [ProtectedStorageEntrys are not updated on disk (ProtectedDataStore) when the Entry metadata (e.g. createdTimestamp, sequence numbers) changes](https://github.com/bisq-network/bisq/blob/1e20961a554de1750df809b50d5f9e95d3ae7391/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageTest.java#L296-L306)
@@ -15,7 +15,8 @@ Bugs:
 
 Maintainability Concerns:
 
-- **https://github.com/bisq-network/bisq/pull/3587** | [Impossible to test code branch without refactoring](https://github.com/bisq-network/bisq/blob/c81f8a6da351b4e5d10c67e9b43b9761a086b860/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageProtectedStorageEntryTest.java#L279-L289)
+- **[#3587](https://github.com/bisq-network/bisq/pull/3587)** | [Impossible to test code branch without refactoring](https://github.com/bisq-network/bisq/blob/c81f8a6da351b4e5d10c67e9b43b9761a086b860/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageProtectedStorageEntryTest.java#L279-L289)
+- **[#3583](https://github.com/bisq-network/bisq/pull/3583)** | [Testing P2PDataStore is very complicated](#unit-testing-pse)
 - [P2PService API exposes too much beavior](#p2pservice-api)
 - [RequestData APIs](#request-data)
 - [AddOncePayload](#add-once-payload)
@@ -193,3 +194,10 @@ Collection<ProtectedStorageEntry> P2PDataStore::addHashmapChangedListener();
 ```
 
 This removes the access to internal data and gives all client code what they want, a safe way to subscribe to all future events and get all current data for their internal mirrored map.
+
+### Unit testing PSE
+The P2PDataStore relied on internal static methods to check the state of ProtectedStorageEntrys and make policy decisions. So, in order to test the behavior you had to instantiate an entire P2PDataStore, understand how it verified Signature or PubKey mismatches, construct an Entry, then pass the Entry through the public interfaces and verify the state changes. This required the test code to know too much about the internal behavior in order to make sure all the branches were covered.
+
+Instead, the ProtectedStorageEntry objects should be unit tested for behavior such as "is this item valid for an add operation?" and the P2PDataStore should be unit tested for behavior such as "if an item is valid for add() what state to we update?"
+
+[The result of this refactor](https://github.com/bisq-network/bisq/pull/3583) allowed cleaner unit tests of both ProtectedStorageEntry and P2PDataStore as well as deduplicating the Mailbox & Non-Mailbox remove paths.
