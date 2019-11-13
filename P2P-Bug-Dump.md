@@ -115,7 +115,7 @@ public boolean removeData(ProtectedStoragePayload protectedStoragePayload, boole
 
 ```
 
-isDataOwner: By definition, all users of P2PService own the data they are either adding/removing/or refreshing. The isDataOwner flag is an implementation detail of how many nodes are available for broadcast and is always true. It should be removed from the P2PService interface.
+isDataOwner: all users of P2PService own the data they are either adding/removing/or refreshing. The isDataOwner flag is an implementation detail of how many nodes are available for broadcast and is always true. It should be removed from the P2PService interface.
 
 reBroadcast: This is used by callers who want to improve the propagation of their already existing payload objects. Instead of overloading add() with a new flag, a new API should exist that will do exactly what they want:
 
