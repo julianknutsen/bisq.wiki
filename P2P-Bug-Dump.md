@@ -174,7 +174,7 @@ After reviewing and testing this code, my suspicion is that the code added to fi
 
 ### Client code accesses internal maps directly
 
-There are a few client callers that iterate through the internal data maps of P2PDataStore either through P2PDataStore::getMap(), P2PDataStore::getAppendOnlyDataStoreMap(), getProtectedDataStoreMap, or P2PDataStore::  P2PService::getDataMap().
+There are a few client callers that iterate through the internal data maps of P2PDataStore either through P2PDataStore::getMap(), P2PDataStore::getAppendOnlyDataStoreMap(), P2PDataStore::getProtectedDataStoreMap, or P2PService::getDataMap().
 
 The P2PDataStore already exposes an interface for receiving updates to the internal data that should be used to maintain a map of relevant data for client code. This indicates a bug somewhere else and is a code smell. Instead, the P2PDataStore should not allow client code to iterate through the internal map. It should guarantee that all updates will go to the listeners and the listeners just use that interface.
 
