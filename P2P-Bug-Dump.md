@@ -15,7 +15,7 @@ Bugs:
 
 Maintainability Concerns:
 
-- **[#3587](https://github.com/bisq-network/bisq/pull/3587)** | [Impossible to test code branch without refactoring](https://github.com/bisq-network/bisq/blob/c81f8a6da351b4e5d10c67e9b43b9761a086b860/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageProtectedStorageEntryTest.java#L279-L289)
+- **[#3587](https://github.com/bisq-network/bisq/pull/3587)** | [Hard to test code branch without refactoring](https://github.com/bisq-network/bisq/blob/c81f8a6da351b4e5d10c67e9b43b9761a086b860/p2p/src/test/java/bisq/network/p2p/storage/P2PDataStorageProtectedStorageEntryTest.java#L279-L289)
 - **[#3583](https://github.com/bisq-network/bisq/pull/3583)** | [Testing P2PDataStore is very complicated](#unit-testing-is-hard)
 - [P2PService API exposes too much beavior](#p2pservice-api)
 - [RequestData APIs](#request-data)
